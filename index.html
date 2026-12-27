@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>강호무쌍</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="강호무쌍"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#07040f"><meta name="description" content="강호무쌍과 비무록, 두 무협 게임을 한곳에서">
+<link rel="apple-touch-icon" href="icon192.png"><link rel="icon" href="icon192.png"><link rel="manifest" href="manifest.json">
+<style>
+html,body{margin:0;height:100%;background:#07040f;overflow:hidden;touch-action:none;overscroll-behavior:none;-webkit-user-select:none;user-select:none;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#fff}
+#canvas{position:fixed;inset:0;display:block;outline:0}
+#load{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;background:#07040f url(cover.webp) center 20%/cover;transition:opacity .4s}
+#load:before{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,#07040f 75%)}
+#in{position:relative;width:min(440px,86vw);padding-bottom:max(48px,calc(env(safe-area-inset-bottom) + 32px));text-align:center}
+#in img{width:78%;display:block;margin:0 auto 18px}
+#msg{font-size:17px;margin:0 0 12px;line-height:1.5}
+#bar{height:14px;border-radius:9px;background:#ffffff2e;overflow:hidden}#fill{height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#ff8a1f,#ffd45e)}
+#tip{font-size:15px;color:#ffffffb8;margin:14px 0 0;line-height:1.55}
+button{font:inherit}
+#ask{position:fixed;inset:0;background:#000a;display:none;align-items:flex-start;justify-content:center;padding-top:max(60px,calc(env(safe-area-inset-top) + 40px));z-index:9}
+#ask form{width:min(420px,88vw);background:#fbf6ee;border-radius:18px;padding:18px;box-sizing:border-box;color:#1b3f3b}
+#ask label{display:block;font-size:17px;font-weight:700;margin:0 0 10px}
+#ask input{width:100%;box-sizing:border-box;font-size:20px;padding:14px;border:2px solid #8fcfc2;border-radius:12px;background:#fff;color:#123;-webkit-user-select:text;user-select:text;touch-action:auto}
+#ask div{display:flex;gap:10px;margin-top:12px}#ask button{flex:1;height:52px;border:0;border-radius:12px;font-size:18px;font-weight:700;background:#dfe9e4;color:#1b3f3b}#ask button[type=submit]{background:#ff8a1f;color:#fff}
+#full{position:fixed;top:0;left:0;width:1px;height:100vh;visibility:hidden;pointer-events:none}
+#load{height:100vh;bottom:auto}
+#probe{position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+</style>
+
+</head>
+<body>
+<canvas id="canvas" tabindex="0">이 브라우저에서는 열 수 없습니다.</canvas>
+<div id="load"><div id="in"><img src="logo.webp" alt="강호무쌍"><p id="msg">게임을 받는 중입니다</p><div id="bar" role="progressbar" aria-label="받은 양"><div id="fill"></div></div><p id="tip"></p></div></div>
+<div id="ask"><form autocomplete="off"><label id="ask_t" for="ask_i"></label><input id="ask_i" autocapitalize="off" autocorrect="off" spellcheck="false"><div><button type="button" id="ask_x">그만</button><button type="submit">적기</button></div></form></div>
+<div id="probe"></div><div id="full"></div>
+<script>/* 게임 파일을 둘로 나눠 받는다(한 파일 100MB 한도) */(()=>{const of=window.fetch.bind(window),N=2;window.fetch=(u,o)=>{const a=String(u&&u.url||u);if(!/\.pck(\?|$)/.test(a))return of(u,o);const q=a.includes('?')?a.slice(a.indexOf('?')):'',b=a.replace(/\?.*$/,'');return Promise.resolve(new Response(new ReadableStream({async start(c){try{for(let i=0;i<N;i++){let r=null;for(let t=0;t<3&&!(r&&r.ok);t++){try{r=await of(b+'.'+i+q,o)}catch(e){r=null}if(!(r&&r.ok))await new Promise(z=>setTimeout(z,1500))}if(!(r&&r.ok))throw new Error('pck part '+i);const rd=r.body.getReader();for(;;){const x=await rd.read();if(x.done)break;c.enqueue(x.value)}}c.close()}catch(e){c.error(e)}}}),{status:200,headers:{'content-type':'application/octet-stream'}}))}})()</script><script src="g229.js"></script>
+<script>
+try{const real=window.devicePixelRatio||1;if(matchMedia('(pointer:coarse)').matches&&real>2)Object.defineProperty(window,'devicePixelRatio',{get:()=>2,configurable:true})}catch(e){}
+(()=>{const K='ghrun';let err='';window.ghAt='켜는 중';window.ghCrash='';const T0=Date.now();try{const o=localStorage.getItem(K);if(o)window.ghCrash=o}catch(e){}
+const w=()=>{try{document.hidden?localStorage.removeItem(K):localStorage.setItem(K,JSON.stringify({at:window.ghAt,sec:Math.round((Date.now()-T0)/1000),err,ua:navigator.userAgent.slice(0,160)}))}catch(e){}};
+addEventListener('error',e=>{err=String(e.message||'').slice(0,160);w()});addEventListener('unhandledrejection',e=>{err=String(e.reason||'').slice(0,160);w()});addEventListener('webglcontextlost',()=>{err='webgl 끊김';w()},true);
+setInterval(w,2000);document.addEventListener('visibilitychange',w);addEventListener('pagehide',()=>{try{localStorage.removeItem(K)}catch(e){}})})();
+// 새 판이 나오면 스스로 안다. 켤 때 옛 페이지면 바로 새 것으로, 하는 중이면 게임이 기록을 올린 뒤 바꾼다
+const VN=229;window.ghNew=0;const vget=async()=>{try{const r=await fetch('v.json?t='+Date.now(),{cache:'no-store'});return r.ok?+(await r.json()).v||0:0}catch(e){return 0}},vat=+(new URLSearchParams(location.search).get('v')||0);let vto=0;
+window.ghRenew=()=>{const v=vto||Date.now();let o={};try{o=JSON.parse(localStorage.getItem('ghrn')||'{}')}catch(e){}const n=o.v===VN&&Date.now()-o.t<600000?o.n:0;if(n>=2)return false;try{localStorage.setItem('ghrn',JSON.stringify({v:VN,n:n+1,t:Date.now()}))}catch(e){}location.replace(location.pathname+'?v='+v+(n?'&r='+Date.now():''));return true};
+const vck=async()=>{const v=await vget();if(v>VN){vto=v;window.ghNew=v}return v};
+setInterval(()=>{if(!document.hidden)vck()},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)vck()});
+const G={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"g229","experimentalVK":false,"fileSizes":{"g229.pck":104863636,"g229.wasm":38034280},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4},$=i=>document.getElementById(i),ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),app=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+if(ios&&!app)$('tip').textContent='사파리 아래의 공유 단추를 누르고 "홈 화면에 추가"를 고르면 앱처럼 화면 가득 열립니다.';
+else $('tip').textContent='처음 한 번만 오래 걸립니다.';
+const AC=window.AudioContext||window.webkitAudioContext;let ac=null;if(AC)window.AudioContext=class extends AC{constructor(...a){super(...a);ac=this}};
+const wake=()=>{if(ac&&ac.state!=='running'&&!document.hidden)ac.resume().catch(()=>{})};for(const k of ['touchend','pointerup','click','keydown'])addEventListener(k,wake,true);document.addEventListener('visibilitychange',()=>{try{(document.hidden?window.ghHide:window.ghShow)?.()}catch(e){}});addEventListener('pagehide',()=>{try{window.ghHide?.()}catch(e){}});document.addEventListener('visibilitychange',()=>{if(!ac)return;document.hidden?ac.suspend().catch(()=>{}):wake()});
+// 음악은 한 곡만, 낮은 표본으로 풀어 튼다. 엔진이 틀면 곡마다 두 벌씩(100MB 넘게) 올려 아이폰이 창을 닫는다
+const MLEN={bi_lobby:57.601,bi_field:64.012,boss:55.16,bi_market:53.332,bi_arena:53.334};let mn='',mv=1,mg=null,ms=null,mq=0;const mst={on:0,err:''};
+const mf=(g,v,t)=>{const n=ac.currentTime;g.cancelScheduledValues(n);g.setValueAtTime(g.value,n);g.linearRampToValueAtTime(v,n+t)};
+const mstop=()=>{if(!ms)return;const o=ms;ms=null;mst.on=0;mf(o.g.gain,0,.4);setTimeout(()=>{try{o.s.stop()}catch(e){}o.s.disconnect();o.g.disconnect();try{o.s.buffer=null}catch(e){}},450)};
+const mdec=(b,r)=>{const f=c=>new Promise((y,n)=>{const p=c.decodeAudioData(b.slice(0),y,n);if(p&&p.catch)p.catch(n)});const O=window.OfflineAudioContext||window.webkitOfflineAudioContext;try{return f(new O(2,1,r)).catch(()=>f(ac))}catch(e){return f(ac)}};
+const mgo=async()=>{const q=++mq,n=mn;mstop();if(!n)return;try{const [fn,at]=n.split('@');const r=await fetch('m/'+fn+'.mp3');if(!r.ok)throw r.status;const b=await r.arrayBuffer();while(!ac)await new Promise(k=>setTimeout(k,200));if(q!==mq)return;const d=await mdec(b,b.byteLength>1300000?24000:32000);if(q!==mq)return;
+ if(!mg){mg=ac.createGain();mg.gain.value=mv;mg.connect(ac.destination)}const s=ac.createBufferSource(),g=ac.createGain();s.buffer=d;s.loop=!at;const L=MLEN[fn];if(L&&!at){const h=d.duration-L>.015?.025:0;s.loopStart=h;s.loopEnd=Math.min(d.duration,h+L)}g.gain.value=0;s.connect(g);g.connect(mg);s.start(0,+at||0);mf(g.gain,1,.6);ms={s,g};mst.on=1}catch(e){mst.err=String(e);console.warn('bgm',n,e);if(q===mq)setTimeout(()=>{if(q===mq)mgo()},5000)}};
+window.ghVol=v=>{mv=v;if(mg)mf(mg.gain,v,.05)};
+window.ghBgm=n=>{if(n===mn)return;mn=n;mgo()};
+window.ghFetch=(u,k,b,cb)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);fetch(u,{method:'POST',headers:{'content-type':'application/json',apikey:k},body:b,signal:c.signal,cache:'no-store',keepalive:document.hidden&&new Blob([b]).size<60000}).then(async r=>cb(r.status,await r.text())).catch(e=>{console.warn('fetch',e);cb(0,'')}).finally(()=>clearTimeout(t))};
+// 아이폰의 홈 화면 앱은 innerHeight가 상태 막대만큼 짧게 나와 아래에 검은 띠가 남는다. 100vh로 잰 높이를 쓴다
+if(app){const g=Object.getOwnPropertyDescriptor(window,'innerHeight')||Object.getOwnPropertyDescriptor(Window.prototype,'innerHeight');Object.defineProperty(window,'innerHeight',{configurable:true,get:()=>Math.max(g.get.call(window),Math.round($('full').getBoundingClientRect().height))})}
+window.ghSafe=()=>{const c=getComputedStyle($('probe'));return parseFloat(c.paddingTop)+','+parseFloat(c.paddingBottom)+','+innerHeight};
+$('canvas').addEventListener('touchend',()=>{if(window.ghUp&&!done)ghUp()});
+let done=null;const close=v=>{$('ask').style.display='none';$('ask_i').blur();const d=done;done=null;if(d)d(v);$('canvas').focus();scrollTo(0,0)};
+window.ghAsk=(t,v,n,s,cb)=>{done=cb;$('ask_t').textContent=t;const i=$('ask_i');i.type=s?'password':'text';if(n>0)i.maxLength=n;else i.removeAttribute('maxlength');i.value=v;$('ask').style.display='flex';i.focus();setTimeout(()=>{if(done&&document.activeElement!==i)i.focus()},60)};
+$('ask').querySelector('form').addEventListener('submit',e=>{e.preventDefault();close($('ask_i').value)});$('ask_x').addEventListener('click',()=>close(null));
+for(const k of ['keydown','keyup','keypress','touchstart','touchend','touchmove','mousedown','mouseup','pointerdown','pointerup','input','compositionstart','compositionend'])$('ask').addEventListener(k,e=>e.stopPropagation());
+document.addEventListener('focusin',e=>{if(done&&!$('ask').contains(e.target)){e.target.blur&&e.target.blur();$('ask_i').focus()}});
+document.addEventListener('gesturestart',e=>e.preventDefault());document.addEventListener('contextmenu',e=>e.preventDefault());
+const fail=t=>{$('msg').textContent=t;$('bar').style.display='none';$('load').style.display='flex'};
+const miss=Engine.getMissingFeatures({threads:false});
+if(miss.length)fail('이 브라우저에서는 열 수 없습니다. 사파리나 크롬을 새 판으로 올려 주세요.');
+else vck().then(()=>{if(vto&&ghRenew())return;const e=new Engine(G);let said=false;
+ e.startGame({onProgress:(a,b)=>{if(b>0&&a<=b){$('fill').style.width=(a/b*100).toFixed(1)+'%';const m=x=>(x/1048576).toFixed(0);$('msg').textContent=a<b?`게임을 받는 중입니다  ${m(a)} / ${m(b)}MB`:'문을 여는 중입니다'}else if(!said){said=true;$('msg').textContent='게임을 받는 중입니다'}}}).then(()=>{$('load').style.opacity=0;setTimeout(()=>$('load').style.display='none',450)},x=>{console.error(x);fail('열지 못했습니다. 다른 창을 닫고 다시 열어 주세요.')})});
+</script>
+</body>
+</html>
+

@@ -1,0 +1,14 @@
+맵 그림(assets/map/*) 출처
+
+Ninja Adventure Asset Pack
+작가: Pixel-Boy, AAA
+주소: https://pixel-boy.itch.io/ninja-adventure-asset-pack
+라이선스: CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/)
+받은 곳: https://github.com/Thorym1991/godot-systems-lab (에셋 폴더에 LICENSE.txt 동봉)
+쓴 것: Backgrounds/Tilesets(Nature, Floor, FloorB, FloorDetail, House, Element, Desert, Water, VillageAbandoned, Dungeon, Towers, Interior/InteriorFloor),
+      Backgrounds/Vehicles(Boat, Sail, FishNetFull), Backgrounds/Animated(WaterMill, QuickSand), FX/Environment/Fog, FX/Particle(Leaf, LeafPink, Bamboo, Grass, Spark, Snow, Fire), Actor/Characters/Shadow
+
+가공: 자르기, 겹치기, 색조와 대비 바꾸기, 뒤집기, 정수배 확대, 타일 배치 (tools/maps.py). 새로 그린 그림은 없다.
+
+[2.0 고장 스무 곳] 31_*.png ~ 50_*.png
+새 에셋은 없다. 위 1~30장 그림(assets/map)의 변형이다: 바닥은 있는 바닥 둘을 밝기에 맞춰 물들이고 다른 바닥의 경계를 본떠 섞었고, 소품과 풍경은 있는 소품을 물들이고 겹쳤다. 책, 알, 동전, 해골 불꽃은 assets/icon과 assets/fx의 그림을 줄여 얹었다(그 출처는 LICENSES.txt와 LICENSES_fx.txt). 도구: tools/v20/maps20.py, lib20.py. 라이선스는 바탕 그림을 그대로 따른다.

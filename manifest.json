@@ -1,0 +1,1 @@
+{"name": "강호무쌍", "short_name": "강호무쌍", "start_url": "./", "display": "standalone", "orientation": "portrait", "background_color": "#07040f", "theme_color": "#07040f", "icons": [{"src": "icon192.png", "sizes": "192x192", "type": "image/png"}, {"src": "icon512.png", "sizes": "512x512", "type": "image/png"}]}

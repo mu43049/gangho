@@ -1,0 +1,160 @@
+효과음 (2.0부터)
+Sonniss.com GDC 2026 Game Audio Bundle. 344 Audio, Alexander Kopeikin, CB Sounddesign, Cinematic Sound Design, David Dumais Audio,
+Epic Stock Media, Federico Soler, InMotionAudio, Ivo Vicic, SoundBits, The Noisery의 소리를 잘라 섞고 다듬었다(tools/make_sfx.py).
+#GameAudioGDC Bundle License: 상업 이용과 고쳐 쓰기를 허락하며 표기 의무가 없다. 소리만 따로 되팔거나 AI 학습에 쓸 수 없다.
+가야금 소리(sfx_zither)만 앞의 것을 그대로 쓴다. 아래는 음악과 앞 판 효과음의 출처다.
+
+강호무쌍 소리와 글꼴 출처
+가공: 자르기, 반복 구간 고르기, 빠르기, 겹치기, 음량 맞추기만 했다. 새로 합성한 소리는 없다. (tools/snd/build_music.py, build_sfx.py)
+
+[음악] 모두 CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/)
+menu.ogg  "4 - Village", Ninja Adventure Asset Pack, Pixel-boy와 AAA, https://pixel-boy.itch.io/ninja-adventure-asset-pack
+ch1.ogg   "Samurai Eats Ninja for Breakfast" (Orchestral and World Music Pack), Ragnar Random, https://opengameart.org/content/orchestral-and-world-music-pack (6% 빠르게)
+ch2.ogg   "midi asianic song", tapatilorenzo, https://opengameart.org/content/midi-asianic-song
+ch3.ogg   "House of the Shogun's Son" (minimal_worlds), jomusic (John Oestmann), https://opengameart.org/content/minimalworlds-game-boy-style-album
+ch4.ogg   "Poison the Sultan with Saltpeter" (Orchestral and World Music Pack), Ragnar Random, 위와 같은 주소 (12% 빠르게)
+ch5.ogg   "Oriental Army" (Vintage Collection VGM SFX tracks & Stuff VOL I), iamoneabe, https://opengameart.org/content/vintage-collection-vgm-sfx-tracks-stuff-vol-i
+boss.ogg  "Boss_Koto", G_P, https://opengameart.org/content/bosskoto
+OpenGameArt 곡은 GitHub 사본 https://github.com/zuujis-cc0 (opengameart-music, -2, -20, -39, -51, -56)에서 받았고, 라이선스와 작가는 그 사본의 표기를 따랐다. 원 페이지는 접속이 막혀 직접 대조하지 못했다.
+
+[효과음] 모두 CC0 1.0
+N = Ninja Adventure Asset Pack (위와 같음)
+K = Kenney RPG Audio / Impact Sounds, Kenney (www.kenney.nl), https://github.com/Boyquotes/kenney-rpg-audio-for-godot , https://github.com/Boyquotes/kenney-impact-sounds-for-godot
+F = Freesound CC0 녹음, https://github.com/2365836149-sketch/sfxbrew 의 samples/ (목록 samples/CREDITS.md)
+click K wood_light | open K book_flip | levelup N Success1, PowerUp1 + K bell_heavy | pick N Menu10
+evolve F 징(thma, freesound 245878) + N Secret1 | chest F 상자(steprock, 771164) + K handle_coins | coin N Gold1 | xp K glass_light
+hit N Hit + K punch_medium | hit2 F Hit 5(NearTheAtmoshphere, 676465) + K punch_medium | kill N Kill | hurt K punch_heavy + N Hit3
+slash K knife_slice + F 휘두르기(Nightflame, 422508) | dagger F 화살(saturdaysoundguy, 394180) | palm F 휘두르기(Nightflame, 422495) + K punch_heavy
+thunder F 벼락(loganzsound, 840628) | ice K glass_medium, glass_light | fire N Fireball | fan F 휘두르기(Nightflame, 422500) + K cloth
+roar F DRAGON_ROAR(JoelAudio, 85568) | moth K cloth + N Magic1 | boss_in F 징(thma) + 대고(sazanami12, 856549)
+boss_atk F 대고(sazanami12, 856551) + 휘두르기(Nightflame, 422504) | warn F 대고(sazanami12, 856559, 856550, 856549)
+win N Success3 + F 징(thma) | lose N GameOver2 + F 대고(sazanami12, 856550) | revive N Success2 + K bell_heavy
+upgrade K metal_light | merge K metal_heavy + N PowerUp2 | bomb N Explosion2 + F 대고(sazanami12, 856549)
+
+[2.0 추가 음악] 모두 CC0 1.0. 받은 곳과 확인 방법은 위 OpenGameArt 곡과 같다 (opengameart-music-70, -39, -67). (tools/snd/build_music2.py)
+endless.ogg "Ninja Theme", Spring Spring, https://opengameart.org/content/ninja-theme (8% 빠르게)
+story.ogg   "Orient Peace Valley", Tozan, https://opengameart.org/content/orient-peace-valley (끝 울림을 머리에 겹침)
+hidden.ogg  "Yie Ar Kung Fu Clone With Furries - Fight Theme", Spring Spring, https://opengameart.org/content/yie-ar-kung-fu-clone-with-furries-fight-theme
+
+[2.0 추가 효과음] 모두 CC0 1.0. N, K, F는 위와 같다. (tools/snd/build_sfx2.py)
+V = Versilian Community Sample Library, Versilian Studios (Sam Gossner), https://github.com/sgossner/VCSL . 단짠(Dan Tranh)은 가야금, 고쟁과 같은 갈래의 베트남 치터를 녹음한 표본이다.
+staff F 휘두르기(Nightflame, 422499) + K wood_medium | shadow K cloth + F 화살(saturdaysoundguy, 394180) + N Magic2
+blade K knife_slice + F 휘두르기(Nightflame, 422504), 칼 부딪침(Fenodyrie, 568790) | zither V 단짠
+blood K soft_medium, cloth + F 휘두르기(Nightflame, 422494) | spear F 활시위(Ali_6868, 384917), 휘두르기(Nightflame, 422508) + K knife_slice
+trigram V 네팔 손종, 단짠, 징(Gong 1) | bell K bell_heavy + V 네팔 손종, 징(Gong 1)
+fuse V 단짠 훑기 + F 징(thma, 245878), 대고(sazanami12, 856549) + K bell_heavy
+ult F 대고(sazanami12, 856549), 칼 부딪침(Fenodyrie, 568790), 휘두르기(Nightflame, 422500) + V 심벌 + N Explosion2
+ult_ready V 네팔 손종, 단짠 | secret N Secret1 + V 단짠 훑기, 징(Gong 1) | star V 네팔 손종, 단짠 | talk V 나무토막(Woodblock)
+reward K handle_coins + N Bonus + V 단짠 | lava N Fire2 + F 땅 울림(alegemaate, 364690), 모닥불(moxobna, 62487) + K mining
+bamboo V 나무토막(Woodblock) + K cloth_belt, wood_medium | wind F 휘두르기(Nightflame, 422500, 422499, 422494), 물소리(jackthemurray, 433589)
+
+[7.0 추가 음악] 모두 CC0 1.0. 받은 곳과 확인 방법은 위 OpenGameArt 곡과 같다 (opengameart-music-2, -39, -46, -48, -53, -66, -68, -73). (tools/snd/build_music7.py)
+ch21.ogg "Egyptian Fortress Boss", https://opengameart.org/content/egyptian-fortress-boss
+ch22.ogg "Youthful Elf in the Dark World" (Orchestral and World Music Pack), Ragnar Random, https://opengameart.org/content/orchestral-and-world-music-pack (6% 느리게)
+ch23.ogg "The fallen Samurai", https://opengameart.org/content/the-last-samurai (끝을 머리에 겹침)
+ch24.ogg "Beyond the Frozen Veil (Loop)", synth-thetic, https://opengameart.org/content/beyond-the-frozen-veil (10% 느리게)
+ch25.ogg "Dungeon of Qetzyl" (Orchestral and World Music Pack), Ragnar Random, 위와 같은 주소 (6% 빠르게)
+ch26.ogg "japnkoto" (rpjian), https://opengameart.org/content/rpjian (끝을 머리에 겹침)
+ch27.ogg "Youthful Elf Seeking Adventure" (Orchestral and World Music Pack), Ragnar Random, 위와 같은 주소 (8% 느리게)
+ch28.ogg "arabsynthwave_1", https://opengameart.org/content/arabic-eastern-electronic-synth (5% 느리게)
+ch29.ogg "Negev Fight Loop", https://opengameart.org/content/desert-calmness-and-fighting-orchestral-141 (10% 느리게)
+ch30.ogg "Dark Zen", https://opengameart.org/content/dark-zen (끝을 머리에 겹침)
+
+[글꼴] SIL Open Font License 1.1 (https://openfontlicense.org). 완성형 한글 2350자를 모두 지원함을 확인했다.
+assets/font/title.ttf  Black Han Sans Regular 1.001, Copyright 2015 The Black Han Sans Project Authors (https://github.com/zesstype/Black-Han-Sans)
+assets/font/body.ttf   Noto Sans KR Bold 2.004, (c) 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'
+
+[OFL 1.1 전문]
+Copyright 2015 The Black Han Sans Project Authors (https://github.com/zesstype/Black-Han-Sans)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://openfontlicense.org
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.

@@ -1,0 +1,52 @@
+이펙트(assets/fx)와 아이콘(assets/icon) 출처. 만든 방법은 tools/fxicons.py, tools/fxrender.mjs 참고.
+모두 자르기, 겹치기, 색조 바꾸기, 뒤집기, 90도 회전, 정수배 확대, 칸 재배열만 했다.
+
+1. pixelfx  -  Patch (patch-gg), 일부 Hugo Duprez, rehan-remade(Hollow Crown) 코드 각색
+   https://github.com/patch-gg/pixelfx   MIT License
+   Copyright (c) Patch / Copyright (c) 2026 Hugo Duprez / Copyright (c) 2026 rehan-remade
+   쓴 곳: 큰 이펙트 대부분 (slash, bolt, ice_nova, fire, fan_evo, roar, moth, orb_enemy, warn_*, hit, boom, realm, chest 등)
+2. Ninja Adventure Asset Pack  -  Pixel-Boy, AAA
+   https://pixel-boy.itch.io/ninja-adventure-asset-pack   CC0 1.0
+   쓴 곳: petal, 비도, 검, ice_shard, dust, xp1~3, coin, magnet, shadow, 날씨 입자, 손바닥, 아이콘 틀, 사자, 약초 주머니, 집, 국수
+3. 496 pixel art icons for medieval/fantasy RPG  -  7Soul1 (Henrique Lazarini)
+   https://opengameart.org/content/496-pixel-art-icons-for-medievalfantasy-rpg   CC0 1.0
+   내려받은 곳: https://github.com/mujtaba-io/inventory-system (TestAssets/496_RPG_icons)
+   쓴 곳: 무공, 심법, 장비, 공용 아이콘 다수, bun
+4. Dungeon Crawl Stone Soup tiles  -  DCSS 타일 작가들 (https://github.com/crawl/tiles 의 ARTISTS.md)
+   https://github.com/crawl/tiles (releases/Nov-2015), https://github.com/crawl/crawl   CC0 1.0
+   crawl/tiles의 CC0 배포본에 든 그림만 썼다.
+   쓴 곳: fan, moth, moth_evo, roar_evo, power, dur, area, 도포와 갑옷, 장갑, 철각화, 새끼 띠, 호피, 비녀, 방울, kill
+5. Kenney Tiny Town, Tiny Battle  -  Kenney (https://kenney.nl)   CC0 1.0
+   쓴 곳: fx/bomb, icon/lock
+6. pixelarticons  -  Gerrit Halfmann, https://github.com/halfmage/pixelarticons   MIT License, Copyright (c) 2019 Gerrit Halfmann
+   쓴 곳: icon/pause
+
+2.0에서 더한 것 (만든 방법은 tools/fxicons2.py. 라이선스와 작가는 위 번호와 같다)
+1. pixelfx (MIT): 아래를 뺀 2.0 이펙트 전부, icon/star, icon/star_off (pickups/power-star)
+2. Ninja Adventure (CC0): 봉, 창, 검, 큰 쿠나이, 대나무 조각, 눈과 비 입자, 음표(노래 아이콘), 겹 참격, 원 참격, 기운 구슬, fx/book(두루마리), fx/zither, fx/blizzard, 필살기 아이콘의 둥근 틀(radio_unchecked 3배), 합체 아이콘의 틀(FacesetBox 색조), icon/trophy, icon/question
+3. 496 pixel art icons (CC0): 무공, 심법, 합체, 필살기 아이콘 다수, icon/mission, icon/secret, icon/story
+4. Dungeon Crawl Stone Soup tiles (CC0): 봉과 언월도, 핏빛 구슬, 종과 팔각 매듭 문양, 용(fx/f_dragon, icon/f_dragon), 마검, icon/leech, icon/thorn, icon/hard, icon/endless
+
+MIT License 전문 (1, 6번에 적용)
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+8.0 일반 영웅의 극의에서 더한 것 (assets/fx/x_*. 만든 방법은 tools/extreme_fx.py. 자르기, 줄이기, 색조, 회전, 칸 재배열만 했다)
+- 이 게임에 그려 넣은 원화 아이콘과 고장 그림(assets/ui/skin)을 도트로 줄인 것: x_ball, x_fire, x_palm, x_plum, x_moon, x_peony, x_drum, x_jar, x_river, x_lamp, x_crown, x_iwave, x_club, x_venom, x_stroke, x_tiger, x_gate, x_zither, x_inkdr, x_iron
+- pixelfx (MIT, 1번): x_wave, x_geyser, x_ghost, x_hands, x_skull, x_nuke, x_muz, x_shat
+- 이미 쓰던 시트의 색만 뺀 것: x_ring(swordwave), x_blast(madoburst). x_cannon은 assets/enemy/m_turret
+
+1.0 새 신화 다섯에서 더한 것 (assets/fx/y_*. 만든 방법은 tools/myth3_fx.py. 자르기, 줄이기, 색조, 회전, 칸 재배열만 했다)
+- 이미 쓰던 시트의 빛깔만 바꾼 것: y_bolt(bolt_evo) y_arc(madoslash_evo) y_sky, y_pillar(bloodfall) y_sword(madoblade) y_bloom(whitebloom) y_hand(whitehand) y_lake, y_swirl(abyss) y_petal(petal) y_ring(goldburst) y_dirt(duff) y_peak(icepillar) y_rubble(iceshatter) y_vflower(lycoris) y_vbloom(lycoris_big) y_vburst(redburst) y_fog(frostveil) y_fly(redbutterfly) y_arm(goldarm) y_fist(palm_evo) y_fburst(madoburst) y_asura(madoavatar) y_crack(madoground). 출처와 조건은 바탕이 된 시트와 같다
+- 이 게임에 그려 넣은 원화 아이콘(assets/ui/skin)을 도트로 줄인 것: y_lotus, y_rock, y_beast, y_moth
+- BDragon1727 RPG Effect All Free와 Effect and FX Pixel All Free (https://bdragon1727.itch.io/, 비상업 무료, 상업용은 제작자에게 금액 자유 기여 필요, 원본 재배포 금지): y_spark(앞의 팩 1518), y_cloud(뒤의 팩 476)
+- Dungeon Crawl Stone Soup tiles (CC0, 4번): y_axe(executioner_axe5)
+
+2.0 뽑기 연출과 새 놀이에서 더한 것 (assets/fx/p_*. 만든 방법은 tools/make_fx_fun.py. 프레임 고르기와 흰빛으로 바꾸기만 했다)
+- BDragon1727 RPG Effect All Free와 Effect and FX Pixel All Free (https://bdragon1727.itch.io/, 비상업 무료, 상업용은 제작자에게 금액 자유 기여 필요, 원본 재배포 금지): p_gal p_spin p_star p_ring p_halo p_crack p_zap p_nova p_sun p_gem
+
+
+pixelfx 다리로 뽑은 것 (만든 방법은 tools/make_pixelfx.py와 tools/pixelfx.json. 자르기, 장 고르기, 색 바꾸기, 옅은 번짐 지우기만 했다)
+- pixelfx (https://github.com/patch-gg/pixelfx) MIT License, 전문은 위와 같다. Copyright (c) 2026 Patch / Copyright (c) 2026 Hugo Duprez / Copyright (c) 2026 rehan-remade
+- 쓴 곳: tools/pixelfx.json에 적힌 모든 이름(px_* 전부와 바꾼 타격, 터짐 그림)
